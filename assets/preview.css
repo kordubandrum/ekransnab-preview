@@ -1,0 +1,17 @@
+
+.led-scale .ls-environment{display:flex;flex-wrap:wrap;gap:8px;border:0;margin:0 0 14px;padding:0}
+.led-scale .ls-environment legend{font-weight:650;margin-bottom:8px}
+.led-scale .ls-environment label{display:flex;cursor:pointer;align-items:center;gap:8px;min-height:44px;background:var(--bg0);border:1px solid var(--line);border-radius:11px;padding:6px 12px}
+.led-scale .ls-environment label:has(:checked){border-color:var(--amber);color:var(--amber)}
+.led-scale .ls-environment input{accent-color:var(--amber)}
+.led-scale .ls-scene{display:block;width:100%;height:auto;margin:0 0 14px;border:1px solid var(--line);border-radius:14px}
+.led-scale .podbor__label{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.led-scale #ls-sizes{color:var(--amber);font-weight:700}
+.led-scale #ls-width{width:100%;cursor:ew-resize;accent-color:var(--amber);min-height:30px}
+.led-scale .ls-range{display:flex;justify-content:space-between;color:var(--muted);font-size:.875rem}
+.led-scale .ls-total{margin:12px 0 16px;padding:12px 0;display:grid;gap:3px;border-top:1px solid var(--line)}
+.led-scale .ls-total span,.led-scale .ls-total small{color:var(--muted);font-size:.9rem}
+.led-scale #ls-price{font-size:clamp(1.35rem,4vw,2.4rem);font-weight:800;line-height:1.2;color:var(--amber);font-variant-numeric:tabular-nums}
+.led-scale #ls-price[data-pending]{opacity:.66}
+
+.partner-preview{padding:10px 16px;text-align:center;background:#ffb020;color:#172131;font:600 14px/1.5 system-ui,sans-serif}
