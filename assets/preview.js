@@ -33,3 +33,13 @@
  for(const e of root.querySelectorAll('input[name="ls-env"]'))e.addEventListener('change',()=>redraw());
  redraw();
 })();
+;(()=>{
+ const text=document.querySelector('#podbor .podbor__text');
+ if(!text)return;
+ text.addEventListener('pointermove',ev=>{
+  if(ev.pointerType==='touch')return;
+  const r=text.getBoundingClientRect();
+  text.style.setProperty('--led-x',(ev.clientX-r.left)+'px');
+  text.style.setProperty('--led-y',(ev.clientY-r.top)+'px');
+ },{passive:true});
+})();
