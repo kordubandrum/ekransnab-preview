@@ -11,6 +11,15 @@
   }
   $('#ls-screen-label').setAttribute('y',String(y+h*28));
   const personX=360+w*14;$('#ls-person').setAttribute('transform','translate('+personX+' 410)');$('#ls-person-label').setAttribute('x',String(personX));
+  const right=x+w*56, bottom=358, hx=x-19, tx=hx-14, ty=y+h*28;
+  $('#ls-width-guide').setAttribute('d','M'+x+' 365V379 M'+x+' 372H'+right+' M'+right+' 365V379');
+  $('#ls-height-guide').setAttribute('d','M'+(hx-7)+' '+y+'H'+(hx+7)+' M'+hx+' '+y+'V'+bottom+' M'+(hx-7)+' '+bottom+'H'+(hx+7));
+  $('#ls-width-metres').textContent=format.format(w)+' м';
+  const heightLabel=$('#ls-height-metres');
+  heightLabel.setAttribute('x',String(tx));
+  heightLabel.setAttribute('y',String(ty));
+  heightLabel.setAttribute('transform','rotate(-90 '+tx+' '+ty+')');
+  heightLabel.textContent=format.format(h)+' м';
   sizes.textContent=format.format(w)+' × '+format.format(h)+' м';
   scene.setAttribute('aria-label','Экран '+sizes.textContent+' рядом с человеком ростом 1,75 м');
   slider.setAttribute('aria-valuetext',sizes.textContent);
