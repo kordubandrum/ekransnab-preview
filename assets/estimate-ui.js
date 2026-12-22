@@ -83,7 +83,7 @@ function selections(){
  return [
   ['env','Где будет установлен экран?', [['in','В помещении'],['out','На улице']],null,v=>{if(a.env!==v){delete a.pitch;delete a.module;delete a.cab}} ],
   ['size','Размер экрана'],
-  ['pitch','Какой шаг пикселя нужен?', [...new Set(cat.modules.filter(m=>m.env===a.env).map(m=>m.p))].sort((a,b)=>a-b).map(p=>[p,'P'+p+' · '+p+' мм']),null,v=>{if(a.pitch!==v){delete a.module;delete a.cab}} ],
+  ['pitch','Какой шаг пикселя нужен?', [...new Set(cat.modules.filter(m=>m.env===a.env).map(m=>m.p))].sort((a,b)=>a-b).map(p=>[p,'P'+p+' · '+p+' мм']),null,v=>{if(a.pitch!==v){delete a.module;delete a.cab}},true],
   ['round','Как подогнать размер под сетку модулей?', [['down','Не превышать заданный габарит, если возможно'],['up','Не меньше заданного размера']]],
   ['module','Какие LED-модули нужны?',list.map(m=>[m.i,[m.n,m.w+'×'+m.h+' мм',m.hz?m.hz+' Гц':'',m.cd?m.cd+' кд/м²':''].filter(Boolean).join(' · ')]),null,v=>{if(a.module!==v)delete a.cab},true],
   ['cab','Какую конструкцию предпочитаете?',cat.cabinets.filter(c=>currentModule()?.cab.includes(c.id)).map(c=>[c.id,c.n]),null,null,true],
@@ -141,7 +141,7 @@ async function quote(){
   body.append(E('output',new Intl.NumberFormat('ru-RU').format(x.total)+' ₽','qe-total'));
   if(x.width!==a.w||x.height!==a.h)body.append(E('p','Размер по сетке модулей: '+x.width.toLocaleString('ru-RU')+' × '+x.height.toLocaleString('ru-RU')+' м.'));
   body.append(E('p','Демонстрационная оценка, не коммерческое предложение.','qe-muted'));
-  footer.append(btn('Скопировать расчёт',async()=>{const t='Экранснаб: ориентировочно '+new Intl.NumberFormat('ru-RU').format(x.total)+' ₽; '+a.w+' × '+a.h+' м; '+(a.env==='in'?'в помещении':'на улице')+'.';try{await navigator.clipboard.writeText(t);msg.textContent='Расчёт скопирован.';}catch{msg.textContent=t;}},true),btn('Назад',backFromQuote));focusTitle();
+  footer.append(btn('Отправить заявку',()=>{msg.textContent='Приём заявок пока не подключён. Расчёт доступен без отправки контактов.';},true),btn('Назад',backFromQuote));focusTitle();
  }catch(e){if(stamp!==runId||!d.open)return;clean('Нужен отдельный расчёт','РАСЧЁТ');body.append(E('p',e.message));footer.append(btn('Что уточнить',()=>contact('callback'),true),btn('Назад',backFromQuote));focusTitle();}
 }
 function contact(){
