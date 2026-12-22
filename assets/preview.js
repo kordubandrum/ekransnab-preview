@@ -34,7 +34,7 @@
  redraw();
 })();
 ;(()=>{
- const text=document.querySelector('#podbor .podbor__text');
+ const text=document.querySelector('#podbor');
  if(!text)return;
  text.addEventListener('pointermove',ev=>{
   if(ev.pointerType==='touch')return;

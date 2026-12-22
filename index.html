@@ -87,9 +87,9 @@ toTop();addEventListener('pageshow',()=>requestAnimationFrame(toTop),{once:true}
 
 <!-- ============ ВИЗУАЛЬНЫЙ ПОДБОР ЭКРАНА ============ -->
 <section class="section section--dark" id="podbor">
+  <div class="ls-led-field" aria-hidden="true"></div>
   <div class="wrap podbor">
     <div class="podbor__text">
-      <div class="ls-led-field" aria-hidden="true"></div>
       <h2 class="reveal">Какого размера нужен экран?</h2>
       <p class="reveal">Передвигайте ползунок и сравнивайте экран с человеком ростом 1,75 м. Пропорции 16:9, как у телевизора.</p>
       <p class="podbor__note reveal">Это ориентир для стандартной комплектации. Точный размер уточним по сетке LED-модулей, а стоимость — по месту установки и составу работ.</p>
@@ -330,7 +330,7 @@ toTop();addEventListener('pageshow',()=>requestAnimationFrame(toTop),{once:true}
 
 <dialog class="qe" id="quick-estimate" aria-labelledby="qe-title"><div class="qe-panel"><button class="qe-close" type="button" aria-label="Закрыть">×</button><div class="qe-progress mono"></div><h2 id="qe-title" tabindex="-1">Рассчитать стоимость</h2><div class="qe-body"></div><p class="qe-error" role="alert"></p><div class="qe-footer"></div></div></dialog>
 <script src="assets/estimate-ui.js?v=1" defer></script>
-<script src="assets/preview.js?v=compact1" defer></script>
-<link rel="stylesheet" href="assets/preview.css?v=compact1">
+<script src="assets/preview.js?v=led-wide2" defer></script>
+<link rel="stylesheet" href="assets/preview.css?v=led-wide2">
 </body>
 </html>

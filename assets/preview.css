@@ -48,14 +48,14 @@
 
 
 /* Compact screen-size section and pointer-lit LED field */
-#podbor.section{padding:clamp(28px,4.2vw,56px) 0;scroll-margin-top:78px}
-#podbor .podbor{gap:clamp(14px,3vw,44px)}
+#podbor.section{position:relative;isolation:isolate;padding:clamp(28px,4.2vw,56px) 0;scroll-margin-top:78px}
+#podbor .podbor{position:relative;z-index:1;gap:clamp(14px,3vw,44px)}
 #podbor .podbor__text{position:relative;isolation:isolate;padding:clamp(14px,3vw,38px);border-radius:18px}
 #podbor .podbor__text h2{font-size:clamp(1.65rem,3.8vw,2.85rem);line-height:1.13}
 #podbor .podbor__text p{margin-top:12px}
-#podbor .ls-led-field{position:absolute;inset:0;z-index:-1;overflow:hidden;border-radius:inherit;pointer-events:none;background:radial-gradient(circle,#ffb02036 1.15px,transparent 1.55px) 0 0/14px 14px;mask-image:linear-gradient(125deg,#000 5%,#0007 62%,#000 100%)}
-#podbor .ls-led-field::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,#ffc352 1.3px,transparent 1.7px) 0 0/14px 14px;mask-image:radial-gradient(circle 125px at var(--led-x,50%) var(--led-y,50%),#000 0%,#000c 30%,transparent 100%);opacity:0;transition:opacity .2s ease}
-@media (hover:hover) and (pointer:fine){#podbor .podbor__text:hover .ls-led-field::after{opacity:.87}}
+#podbor>.ls-led-field{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:radial-gradient(circle,#ffb02027 1.1px,transparent 1.55px) 0 0/14px 14px;mask-image:linear-gradient(to bottom,transparent,#000 22px,#000 calc(100% - 22px),transparent)}
+#podbor .ls-led-field::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,#ffc352 1.3px,transparent 1.7px) 0 0/14px 14px;mask-image:radial-gradient(circle 172px at var(--led-x,50%) var(--led-y,50%),#000 0%,#000c 30%,transparent 100%);opacity:0;transition:opacity .2s ease}
+@media (hover:hover) and (pointer:fine){#podbor:hover>.ls-led-field::after{opacity:.87}}
 #podbor .podbor__widget{padding:clamp(12px,1.8vw,24px)}
 #podbor .ls-environment{margin-bottom:8px;gap:6px}
 #podbor .ls-environment legend{margin-bottom:4px}
