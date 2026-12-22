@@ -141,8 +141,31 @@ async function quote(){
   body.append(E('output',new Intl.NumberFormat('ru-RU').format(x.total)+' ₽','qe-total'));
   if(x.width!==a.w||x.height!==a.h)body.append(E('p','Размер по сетке модулей: '+x.width.toLocaleString('ru-RU')+' × '+x.height.toLocaleString('ru-RU')+' м.'));
   body.append(E('p','Демонстрационная оценка, не коммерческое предложение.','qe-muted'));
-  footer.append(btn('Отправить заявку',()=>{msg.textContent='Приём заявок пока не подключён. Расчёт доступен без отправки контактов.';},true),btn('Назад',backFromQuote));focusTitle();
+  footer.append(btn('Отправить заявку',()=>previewContact(x.total),true),btn('Назад',backFromQuote));focusTitle();
  }catch(e){if(stamp!==runId||!d.open)return;clean('Нужен отдельный расчёт','РАСЧЁТ');body.append(E('p',e.message));footer.append(btn('Что уточнить',()=>contact('callback'),true),btn('Назад',backFromQuote));focusTitle();}
+}
+function previewContact(total){
+ runId++;mode='lead';clean('Контактные данные','ЗАЯВКА');
+ body.append(E('p','Заполните город, имя и номер телефона. Это демонстрация: данные не отправляются и не сохраняются.','qe-muted'));
+ body.append(E('p','Ориентировочная стоимость: '+new Intl.NumberFormat('ru-RU').format(total)+' ₽.'));
+ const form=E('form','','qe-contact');
+ for(const [key,label,kind,complete,max] of [['city','Город','text','address-level2',110],['name','Имя','text','name',90],['phone','Номер телефона','tel','tel',30]]){
+  const l=E('label'), x=E('input');x.name=key;x.type=kind;x.autocomplete=complete;x.required=true;x.maxLength=max;
+  if(key==='phone')x.inputMode='tel';
+  l.append(E('span',label+' *'),x);form.append(l);
+ }
+ const submit=E('button','Проверить форму','btn btn--main');submit.type='submit';form.append(submit);body.append(form);
+ form.addEventListener('submit',e=>{e.preventDefault();
+  const data=new FormData(form);const phone=String(data.get('phone')??'').trim();
+  if(!String(data.get('city')??'').trim()||!String(data.get('name')??'').trim()||!/^[+0-9\s()-]+$/.test(phone)||phone.replace(/\D/g,'').length<10||phone.replace(/\D/g,'').length>15){
+   msg.textContent='Укажите город, имя и действительный номер телефона.';return;
+  }
+  form.reset();
+  clean('Форма заполнена','ДЕМОНСТРАЦИЯ');
+  body.append(E('p','Заявка не отправлена. Сохранение заявок включим при запуске сайта.'));
+  footer.append(btn('Готово',()=>d.close(),true));focusTitle();
+ });
+ footer.append(btn('Назад',quote));focusTitle();
 }
 function contact(){
  const previous=mode;
