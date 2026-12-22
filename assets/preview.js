@@ -24,6 +24,7 @@
   scene.setAttribute('aria-label','Экран '+sizes.textContent+' рядом с человеком ростом 1,75 м');
   slider.setAttribute('aria-valuetext',sizes.textContent);
 
+  document.getElementById('ls-detail').dataset.estimateSeed=JSON.stringify({env,w,h:Math.round(h*1000)/1000});
  const current=cache.get(env+':'+w);
  price.textContent=Number.isFinite(current)?rub.format(current)+' ₽':'Оценка недоступна';
  note.textContent='Демонстрационная оценка, не коммерческое предложение.';

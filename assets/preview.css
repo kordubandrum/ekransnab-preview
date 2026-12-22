@@ -15,3 +15,33 @@
 .led-scale #ls-price[data-pending]{opacity:.66}
 
 .partner-preview{padding:10px 16px;text-align:center;background:#ffb020;color:#172131;font:600 14px/1.5 system-ui,sans-serif}
+/* Local demo: guided price estimate */
+.qe{margin:auto;width:min(560px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:1px solid var(--line);border-radius:20px;background:var(--panel);color:var(--ink);box-shadow:0 20px 70px #000b;padding:0;overscroll-behavior:contain}
+.qe::backdrop{background:#070b12c9}
+.qe-panel{padding:clamp(20px,5vw,36px);position:relative}
+.qe-progress{font-size:.77rem;letter-spacing:.13em;color:var(--amber);margin:0 40px .65rem 0}
+.qe h2{font-family:var(--font-h);font-size:clamp(1.25rem,4vw,1.8rem);line-height:1.35;margin:0 30px 1.15rem 0}
+.qe-close{position:absolute;right:13px;top:13px;font:1.45rem system-ui;min-width:42px;min-height:42px;background:var(--panel2);border:1px solid var(--line);border-radius:11px;color:var(--ink);cursor:pointer}
+.qe button:focus-visible,.qe input:focus-visible,.qe select:focus-visible,.qe textarea:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.qe .qe-footer{display:flex;flex-wrap:wrap;gap:8px;margin-top:1rem}
+.qe .qe-options,.qe .qe-contact,.qe .qe-extras{display:grid;gap:8px}
+.qe .qe-option{justify-content:flex-start;text-align:left;width:100%;overflow-wrap:anywhere}
+.qe .qe-secondary{background:var(--panel2);color:var(--ink);border:1px solid #405065}
+.qe .qe-selected,.qe .qe-secondary:hover{border-color:var(--amber)}
+.qe input:not([type=checkbox]),.qe textarea,.qe select{color:var(--ink);background:var(--bg0);border:1px solid #405065;border-radius:10px;padding:10px;width:100%;min-height:46px;font:inherit;color-scheme:dark}
+.qe input[type=checkbox]{accent-color:var(--amber);width:1.15em;height:1.15em;flex:none;margin-top:4px}
+.qe label span{display:block}
+.qe .qe-number{display:flex;align-items:center;gap:12px;margin-bottom:12px;max-width:250px}
+.qe .qe-extras{padding:0;border:0;margin:0}
+.qe .qe-extras legend{margin-bottom:8px;color:var(--muted)}
+.qe .qe-extras label{display:flex;gap:8px;padding:6px 0}
+.qe .qe-error{color:#ffb1a3;font-size:.95rem;margin-top:8px}
+.qe .qe-error:empty{display:none}
+.qe .qe-total{display:block;font:800 clamp(1.9rem,8vw,3.55rem)/1.15 var(--font-b);color:var(--amber);margin:8px 0 15px}
+.qe .qe-muted{color:var(--muted)}
+.qe .qe-contact{margin-top:12px}
+.qe .qe-contact button{margin-top:6px;justify-self:start}
+
+
+.qe .qe-footer button,.qe .qe-options button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:520px){.qe .qe-footer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}.qe .qe-footer button{font-size:.875rem;padding:8px}.qe .qe-options button{width:100%}}
